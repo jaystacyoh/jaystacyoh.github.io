@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>π1: 물리적 자율성의 지평 확장</title>
+<meta name="description" content="Physical Intelligence π1 발표 요약과 인사이트 — physical task horizon, 구조, 평가, 전이, 주의점." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --paper:#F6F7F9; --surface:#FFFFFF; --surface-2:#EEF2F7;
+    --ink:#17202A; --muted:#52606D; --faint:#7A8794;
+    --line:#D9DEE7; --line-strong:#B9C4D3;
+    --blue:#2563EB; --blue-soft:#E3ECFE; --blue-ink:#1748B8;
+    --teal:#0F766E; --teal-soft:#E0F2F0;
+    --amber:#B45309; --amber-soft:#FBF0DC;
+    --radius:14px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#10151C; --surface:#171E28; --surface-2:#1E2836;
+      --ink:#E8EDF4; --muted:#A9B6C6; --faint:#7E8DA0;
+      --line:#2A3545; --line-strong:#3D4D63;
+      --blue:#6FA0FF; --blue-soft:#1B2C4E; --blue-ink:#A9C6FF;
+      --teal:#3EC9BB; --teal-soft:#123B38;
+      --amber:#E8A44C; --amber-soft:#3D2C12;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font); font-size:17px; line-height:1.75;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    word-break:keep-all; overflow-wrap:break-word;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--blue); text-underline-offset:3px}
+  a:hover{color:var(--blue-ink)}
+  :focus-visible{outline:3px solid var(--blue); outline-offset:3px; border-radius:6px}
+  button,[role="button"],summary{min-height:2.25rem}
+
+  .layout{
+    max-width:1240px; margin:0 auto; padding:28px 20px 72px;
+    display:grid; grid-template-columns:230px minmax(0,920px); gap:44px;
+    justify-content:center; align-items:start;
+  }
+
+  /* ---- TOC ---- */
+  .toc{position:sticky; top:24px; padding-top:6px}
+  .toc-title{font-size:13px; font-weight:700; color:var(--faint); margin:0 0 10px; letter-spacing:.02em}
+  .toc nav{display:flex; flex-direction:column; gap:2px}
+  .toc a{
+    color:var(--muted); text-decoration:none; font-size:14.5px; line-height:1.45;
+    padding:7px 10px; border-radius:8px; border-left:2px solid transparent;
+  }
+  .toc a:hover{background:var(--surface-2); color:var(--ink)}
+  .toc a.active{color:var(--blue-ink); background:var(--blue-soft); border-left-color:var(--blue); font-weight:650}
+  .toc .src{margin-top:18px; padding-top:16px; border-top:1px solid var(--line); font-size:13.5px; color:var(--muted); line-height:1.6}
+  .toc .src a{padding:0; display:inline; font-size:13.5px}
+
+  main{min-width:0}
+
+  /* ---- Hero ---- */
+  .hero{padding:10px 0 30px; border-bottom:1px solid var(--line)}
+  .hero .kicker{font-family:var(--mono); font-size:13px; color:var(--teal); margin:0 0 14px}
+  h1{font-size:clamp(30px,5.2vw,46px); line-height:1.22; letter-spacing:-.02em; margin:0 0 18px; font-weight:800}
+  .lede{font-size:clamp(18px,2.6vw,21px); line-height:1.65; margin:0 0 22px; max-width:44em}
+  .lede strong{color:var(--blue-ink)}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px 10px; align-items:center; font-size:14px; color:var(--muted)}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; padding:4px 11px;
+    border:1px solid var(--line); border-radius:999px; background:var(--surface);
+    font-size:13.5px; line-height:1.5; color:var(--muted); white-space:nowrap;
+  }
+  .chip b{color:var(--ink); font-family:var(--mono); font-weight:650}
+  a.chip{color:var(--blue); text-decoration:none; min-height:36px}
+  a.chip:hover{border-color:var(--blue)}
+
+  /* ---- Sections ---- */
+  section{padding:38px 0 6px; scroll-margin-top:20px}
+  h2{
+    font-size:clamp(22px,3.4vw,28px); line-height:1.35; letter-spacing:-.015em;
+    margin:0 0 6px; font-weight:780; display:flex; align-items:baseline; gap:12px;
+  }
+  h2 .no{font-family:var(--mono); font-size:15px; font-weight:600; color:var(--teal); flex:none}
+  .section-lede{color:var(--muted); margin:0 0 20px; max-width:46em}
+  h3{font-size:18.5px; line-height:1.45; margin:26px 0 8px; font-weight:720}
+  p{margin:0 0 14px; max-width:46em}
+  ul,ol{margin:0 0 16px; padding-left:1.25em; max-width:46em}
+  li{margin-bottom:8px}
+  li::marker{color:var(--faint)}
+  strong{font-weight:700}
+  .term{font-family:var(--mono); font-size:.92em; background:var(--surface-2); padding:1px 6px; border-radius:6px; white-space:nowrap}
+
+  /* ---- Chart ---- */
+  .chart-card{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 24px 18px; margin:0 0 18px;
+  }
+  .chart-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 16px; margin-bottom:4px}
+  .chart-head h3{margin:0; font-size:17px}
+  .chart-note{font-size:13px; color:var(--faint); font-family:var(--mono)}
+  .chart-sub{font-size:14px; color:var(--muted); margin:0 0 20px}
+  .bars{display:flex; flex-direction:column; gap:14px}
+  .bar-row{display:grid; grid-template-columns:118px minmax(0,1fr) 92px; align-items:center; gap:14px}
+  .bar-label{font-size:14.5px; font-weight:600; text-align:right; line-height:1.35}
+  .bar-label small{display:block; font-weight:500; color:var(--faint); font-size:12px}
+  .bar-track{height:26px; background:var(--surface-2); border-radius:6px; position:relative}
+  .bar-fill{height:100%; border-radius:6px; background:var(--line-strong); min-width:6px}
+  .bar-fill.pi1{background:var(--blue)}
+  .bar-fill.prev{background:var(--teal)}
+  .bar-value{font-family:var(--mono); font-size:15px; font-weight:650; white-space:nowrap}
+  .bar-value small{color:var(--faint); font-weight:500; font-size:12px}
+  .bar-row.hero-row .bar-label{color:var(--blue-ink); font-weight:800; font-size:16px}
+  .bar-row.hero-row .bar-value{color:var(--blue-ink); font-size:18px}
+  .chart-foot{margin-top:18px; padding-top:14px; border-top:1px dashed var(--line); font-size:14px; color:var(--muted); line-height:1.65}
+  .chart-foot strong{color:var(--amber)}
+
+  /* ---- Tables ---- */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); margin:0 0 18px}
+  table{border-collapse:collapse; width:100%; font-size:15px; line-height:1.6}
+  caption{text-align:left; font-weight:700; font-size:15px; padding:16px 18px 4px}
+  th,td{text-align:left; padding:11px 18px; vertical-align:top}
+  thead th{font-size:13px; color:var(--faint); font-weight:650; border-bottom:1px solid var(--line); padding-top:8px}
+  tbody tr+tr td{border-top:1px solid var(--line)}
+  td.num,th.num{font-family:var(--mono); white-space:nowrap}
+  tr.highlight td{background:var(--blue-soft)}
+  tr.highlight td:first-child{font-weight:750}
+
+  /* ---- Callouts ---- */
+  .callout{
+    border:1px solid var(--line); border-radius:var(--radius); background:var(--surface);
+    padding:18px 20px; margin:0 0 18px; max-width:52em;
+  }
+  .callout p:last-child{margin-bottom:0}
+  .callout .callout-title{font-weight:750; margin:0 0 6px; font-size:15.5px}
+  .callout.key{border-color:var(--blue); background:var(--blue-soft)}
+  .callout.key .callout-title{color:var(--blue-ink)}
+  .callout.caution{border-color:var(--amber); background:var(--amber-soft)}
+  .callout.caution .callout-title{color:var(--amber)}
+
+  /* ---- Architecture steps ---- */
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:0 0 18px}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .step .step-no{font-family:var(--mono); font-size:13px; color:var(--teal); font-weight:650; margin:0 0 8px}
+  .step h3{margin:0 0 8px; font-size:17px}
+  .step p{font-size:15px; line-height:1.7; color:var(--muted); margin:0}
+  .step p strong{color:var(--ink)}
+  .flow{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 18px;
+    font-size:14.5px;
+  }
+  .flow .node{
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:999px;
+    padding:6px 14px; font-weight:650; line-height:1.5;
+  }
+  .flow .node b{color:var(--teal)}
+  .flow .arrow{color:var(--faint); font-family:var(--mono)}
+
+  /* ---- Task list ---- */
+  .task-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 18px}
+  .task-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:20px}
+  .task-card h3{margin:0 0 10px; font-size:16.5px}
+  .task-card ul{margin:0; padding-left:1.15em; font-size:15px; line-height:1.7}
+  .task-card li{margin-bottom:6px}
+  .task-card .note{font-size:13.5px; color:var(--faint); margin:12px 0 0; line-height:1.6}
+
+  /* ---- Insights ---- */
+  .insights{list-style:none; margin:0; padding:0; max-width:none; counter-reset:insight}
+  .insights li{
+    counter-increment:insight; display:grid; grid-template-columns:44px minmax(0,1fr); gap:16px;
+    padding:20px 0; border-top:1px solid var(--line); margin:0;
+  }
+  .insights li:first-child{border-top:none; padding-top:4px}
+  .insights li::before{
+    content:counter(insight,decimal-leading-zero);
+    font-family:var(--mono); font-size:15px; font-weight:650; color:var(--teal);
+    width:40px; height:40px; border:1px solid var(--line-strong); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:var(--surface);
+  }
+  .insights h3{margin:6px 0 6px; font-size:18px}
+  .insights p{color:var(--muted); margin:0; max-width:44em}
+  .insights p strong{color:var(--ink)}
+
+  .checklist{list-style:none; padding:0; max-width:none}
+  .checklist li{
+    display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px;
+    padding:10px 0; border-top:1px solid var(--line); margin:0; max-width:52em;
+  }
+  .checklist li:first-child{border-top:none}
+  .checklist .mark{color:var(--amber); font-family:var(--mono); font-weight:700; text-align:center}
+
+  footer{
+    margin-top:48px; padding-top:22px; border-top:1px solid var(--line);
+    font-size:14px; color:var(--muted); line-height:1.7;
+  }
+  footer p{margin:0 0 6px}
+
+  /* ---- Mobile ---- */
+  @media (max-width:900px){
+    body{font-size:16.5px}
+    .layout{display:block; padding:20px 16px 64px}
+    .toc{position:static; margin-bottom:22px}
+    .toc-title{display:none}
+    .toc nav{flex-direction:row; flex-wrap:wrap; gap:8px}
+    .toc a{
+      border:1px solid var(--line); border-radius:999px; background:var(--surface);
+      padding:8px 14px; font-size:13.5px; min-height:36px; display:inline-flex; align-items:center;
+    }
+    .toc a.active{border-color:var(--blue)}
+    .toc .src{display:none}
+    .steps,.task-grid{grid-template-columns:1fr}
+    .bar-row{grid-template-columns:86px minmax(0,1fr) 76px; gap:10px}
+    .bar-label{font-size:13.5px}
+    .bar-value{font-size:13.5px}
+    .bar-row.hero-row .bar-value{font-size:15px}
+    .chart-card{padding:18px 16px 14px}
+    th,td{padding:10px 14px}
+    .insights li{grid-template-columns:36px minmax(0,1fr); gap:12px}
+    .insights li::before{width:34px; height:34px; font-size:13px}
+  }
+
+  @media print{
+    body{background:#fff; color:#000; font-size:11.5pt}
+    .layout{display:block; max-width:none; padding:0}
+    .toc{display:none}
+    section{padding-top:22px}
+    .chart-card,.callout,.step,.task-card,.table-wrap{break-inside:avoid; border-color:#bbb}
+    a{color:#000}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="toc" aria-label="목차">
+    <p class="toc-title">목차</p>
+    <nav id="toc-nav">
+      <a href="#numbers">핵심 수치</a>
+      <a href="#why">왜 중요한가</a>
+      <a href="#architecture">구조</a>
+      <a href="#evaluation">평가 방식</a>
+      <a href="#tasks">실제 작업</a>
+      <a href="#transfer">전이와 비전-언어</a>
+      <a href="#insights">인사이트</a>
+      <a href="#caveats">주의점</a>
+      <a href="#theme">테마 관점</a>
+      <a href="#sources">출처</a>
+    </nav>
+    <p class="src">원문<br /><a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">pi.website/blog/pi1</a><br />2026년 12월 16일 공개</p>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <p class="kicker">Physical Intelligence · π1 발표 브리핑</p>
+      <h1>π1: 물리적 자율성의 지평 확장</h1>
+      <p class="lede"><strong>한 줄 결론 —</strong> π1은 단순 성공률보다, 로봇이 감당하는 작업 길이를 수십 초에서 수분 단위 업무 흐름으로 확장한 모델이다.</p>
+      <div class="hero-meta">
+        <span class="chip">physical task horizon <b>약 7분</b></span>
+        <span class="chip">이전 최고 π0.7 대비 <b>약 10배</b></span>
+        <span class="chip">비전-언어 백본 <b>8B</b></span>
+        <a class="chip" href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">원문 읽기 ↗</a>
+      </div>
+    </header>
+
+    <section id="numbers">
+      <h2><span class="no">01</span>핵심 수치</h2>
+      <p class="section-lede">Physical Intelligence는 모델이 감당할 수 있는 작업 길이를 <span class="term">physical task horizon</span>으로 측정했다. 사람이 수행하면 그만큼 걸리는 작업량을, 모델이 일정 진행도까지 해낼 수 있는지를 나타내는 지표다.</p>
+
+      <div class="chart-card">
+        <div class="chart-head">
+          <h3>Physical task horizon 비교</h3>
+          <span class="chart-note">로그 스케일 · 단위: 초</span>
+        </div>
+        <p class="chart-sub">π1이 나머지를 크게 앞서므로 막대 길이는 로그 스케일로 그렸다. 실제 값은 오른쪽 숫자를 봐야 한다.</p>
+        <div class="bars" role="img" aria-label="막대 차트: π0.5 8초, Fable 5.2 20초, GPT-6.2 Astra 32초, π0.7 39초, π1 약 7분 미만">
+          <div class="bar-row">
+            <span class="bar-label">π0.5</span>
+            <span class="bar-track"><span class="bar-fill" style="display:block;width:34%"></span></span>
+            <span class="bar-value">8<small>초</small></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Fable 5.2</span>
+            <span class="bar-track"><span class="bar-fill" style="display:block;width:50%"></span></span>
+            <span class="bar-value">20<small>초</small></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">GPT-6.2 Astra</span>
+            <span class="bar-track"><span class="bar-fill" style="display:block;width:57%"></span></span>
+            <span class="bar-value">32<small>초</small></span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">π0.7<small>이전 최고</small></span>
+            <span class="bar-track"><span class="bar-fill prev" style="display:block;width:61%"></span></span>
+            <span class="bar-value">39<small>초</small></span>
+          </div>
+          <div class="bar-row hero-row">
+            <span class="bar-label">π1</span>
+            <span class="bar-track"><span class="bar-fill pi1" style="display:block;width:100%"></span></span>
+            <span class="bar-value">약 7분<small> 미만</small></span>
+          </div>
+        </div>
+        <p class="chart-foot"><strong>읽는 법 주의:</strong> 이 수치는 작업 단계의 <strong>50% 진행도</strong>를 기준으로 추정한 값이다. “7분짜리 업무를 끝까지 안정적으로 완수한다”는 뜻이 아니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>수치 정리</caption>
+          <thead>
+            <tr><th scope="col">모델</th><th scope="col" class="num">Horizon</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>π0.5</td><td class="num">8초</td><td>이전 세대</td></tr>
+            <tr><td>Fable 5.2</td><td class="num">20초</td><td>비교 모델</td></tr>
+            <tr><td>GPT-6.2 Astra</td><td class="num">32초</td><td>비교 모델</td></tr>
+            <tr><td>π0.7</td><td class="num">39초</td><td>이전 최고 모델</td></tr>
+            <tr class="highlight"><td>π1</td><td class="num">약 7분 미만</td><td>π0.7보다 약 10배 긴 인간 작업량</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout key">
+        <p class="callout-title">핵심은 성공률이 아니라 작업 길이</p>
+        <p>성과의 본질은 짧은 동작을 더 잘하는 데 있지 않다. 수십 초짜리 동작에서 <strong>수분 단위 업무 흐름</strong>으로, 로봇이 맡을 수 있는 일의 단위 자체가 커졌다는 주장이다.</p>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2><span class="no">02</span>왜 중요한가</h2>
+      <p class="section-lede">병목이 “이해”에서 “실행”으로 이동하고 있다.</p>
+      <p>비교 모델들은 언어 명령을 이해하는 데는 강했다. 그러나 정밀 조작 단계에서 오류가 누적되면서 긴 작업을 이어가지 못했다. 명령을 알아듣는 능력만으로는 실제 업무를 맡길 수 없다는 점이 드러난 셈이다.</p>
+      <p>앞으로 성능을 가르는 요소는 다음 네 가지에 가까워진다.</p>
+      <ul>
+        <li><strong>정밀 조작</strong> — 잡고, 맞추고, 끼우는 동작의 정확도</li>
+        <li><strong>오류 복구</strong> — 실패했을 때 멈추지 않고 되돌려 다시 시도하는 능력</li>
+        <li><strong>상태 추적</strong> — 긴 작업 동안 “지금 어디까지 했는지”를 잃지 않는 것</li>
+        <li><strong>처리량</strong> — 추론에 걸리는 시간을 포함해 시간당 얼마나 해내는가</li>
+      </ul>
+    </section>
+
+    <section id="architecture">
+      <h2><span class="no">03</span>구조</h2>
+      <p class="section-lede">π1은 세 가지 요소가 결합된 모델이다. 계획을 세우고, 행동과 미래 영상을 함께 만들며, 어떤 행동이 더 나은지 평가해 학습한다.</p>
+
+      <div class="steps">
+        <article class="step">
+          <p class="step-no">구성 1</p>
+          <h3>작업·동작 추론</h3>
+          <p>큰 작업을 <strong>하위 목표로 나누는</strong> 작업 수준 추론과, 손을 어떻게 움직일지 정하는 <strong>동작 수준 추론</strong>을 함께 수행한다.</p>
+        </article>
+        <article class="step">
+          <p class="step-no">구성 2</p>
+          <h3>행동 + 영상 생성</h3>
+          <p>로봇의 <strong>행동과 미래 영상을 함께 생성</strong>하도록 학습한다. 다음 장면을 예측하는 일이 곧 물체와 공간을 이해하는 훈련이 된다.</p>
+        </article>
+        <article class="step">
+          <p class="step-no">구성 3</p>
+          <h3>가치 기반 강화학습</h3>
+          <p>어떤 행동이 더 효과적인지 평가하는 <strong>value/advantage 전문가</strong>를 두고, 그 우위 신호에 조건을 걸어 정책을 개선한다.</p>
+        </article>
+      </div>
+
+      <h3>추론은 세 단계로 작동한다</h3>
+      <div class="flow" aria-label="계획, 메모리, 동작 추론의 흐름">
+        <span class="node"><b>계획</b> 하위 목표 수립</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="node"><b>메모리</b> 진행 상태 유지</span>
+        <span class="arrow" aria-hidden="true">→</span>
+        <span class="node"><b>동작 추론</b> 움직임 결정</span>
+      </div>
+      <p>계획은 “무엇을 어떤 순서로 할지”, 메모리는 “어디까지 했고 무엇이 바뀌었는지”, 동작 추론은 “지금 손을 어떻게 움직일지”를 담당한다. 이 추론을 거칠수록 학습에 없던 로봇에서도 성능이 좋아졌다는 것이 발표의 주장이다.</p>
+    </section>
+
+    <section id="evaluation">
+      <h2><span class="no">04</span>평가 방식</h2>
+      <p class="section-lede">학습에 없던 장면과 새로 구매한 물체로, 300개 이상의 합성 프롬프트를 평가했다.</p>
+      <ul>
+        <li><strong>프롬프트 300개 이상</strong>을 합성해 평가했고, 학습에 없던 장면과 새로 구매한 물체를 사용했다.</li>
+        <li>가장 긴 작업 구간(상위 구간)은 학습 데이터와 <strong>의미적으로 겹치는 프롬프트가 없었다</strong>고 밝혔다.</li>
+        <li><strong>작업 진행도(task progress)</strong>는 전체 단계 중 완료한 단계의 비율로 측정한다. Horizon 수치는 이 진행도 50% 지점을 기준으로 추정했다.</li>
+        <li>비교 모델인 GPT-6.2 Astra와 Fable 5.2는 언어 이해는 강했지만 <strong>정밀 조작에서 오류가 누적</strong>됐다.</li>
+        <li>비교 모델은 추론 시간 때문에 전체 에피소드가 π1보다 <strong>약 5배 길었다</strong>. 정확도뿐 아니라 속도에서도 차이가 났다는 뜻이다.</li>
+      </ul>
+    </section>
+
+    <section id="tasks">
+      <h2><span class="no">05</span>실제 작업</h2>
+      <p class="section-lede">작업 현장과 가정 양쪽에서, 여러 단계를 이어가는 업무 흐름이 제시됐다.</p>
+
+      <div class="task-grid">
+        <article class="task-card">
+          <h3>작업 현장</h3>
+          <ul>
+            <li>에스프레소 세팅(다이얼링)</li>
+            <li>키팅 — 부품 세트 구성</li>
+            <li>와이어 하네스 제작</li>
+          </ul>
+          <p class="note">일부 업무는 목표 환경에서 추가 데이터를 수집해 적응시킨 결과다.</p>
+        </article>
+        <article class="task-card">
+          <h3>가정</h3>
+          <ul>
+            <li>장보기 정리</li>
+            <li>요리</li>
+            <li>빨래 정리</li>
+          </ul>
+          <p class="note">최대 30분까지 이어지는 작업이 제시됐다. 가정 테스트는 학습에 없던 집·물체·프롬프트에서 수행됐다.</p>
+        </article>
+      </div>
+
+      <div class="callout caution">
+        <p class="callout-title">데모를 읽을 때의 구분</p>
+        <p>“처음 보는 환경에서 바로 해낸 것”과 “목표 환경에서 추가 데이터로 적응시킨 것”은 다르다. π1 발표에는 두 경우가 모두 포함돼 있으므로, 사례마다 어느 쪽인지 구분해서 봐야 한다.</p>
+      </div>
+    </section>
+
+    <section id="transfer">
+      <h2><span class="no">06</span>전이와 비전-언어</h2>
+      <p class="section-lede">학습에 없던 로봇 본체로도 옮겨 가는지가, 범용 모델 주장의 핵심 검증 지점이다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>미학습 로봇으로의 전이 결과</caption>
+          <thead>
+            <tr><th scope="col">환경</th><th scope="col" class="num">작업 진행도</th><th scope="col">비고</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>시뮬레이션 미학습 플랫폼 평균</td><td class="num">약 70%</td><td>추론 포함 시</td></tr>
+            <tr><td>실제 Dexmate 로봇</td><td class="num">90% 이상</td><td>학습에 없던 본체</td></tr>
+            <tr><td>실제 FANUC 로봇</td><td class="num">90% 이상</td><td>학습에 없던 본체</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>비전-언어 백본은 <strong>80억(8B) 파라미터</strong>로 경쟁 모델보다 훨씬 작다. 그런데도 작업 계획·공간 이해·그라운딩(언어 지시를 실제 물체 위치와 연결하는 능력) 벤치마크에서는 대형 모델들과 경쟁 가능한 수준을 보였다.</p>
+      <p>작은 모델이 이 영역에서 버틴다는 것은, 행동 데이터로 학습한 물리적 이해가 단순한 언어·이미지 학습과는 다른 종류의 역량을 만든다는 가설을 뒷받침한다.</p>
+    </section>
+
+    <section id="insights">
+      <h2><span class="no">07</span>인사이트</h2>
+      <p class="section-lede">발표 내용을 다섯 가지로 압축하면 다음과 같다.</p>
+
+      <ol class="insights">
+        <li>
+          <div>
+            <h3>병목이 “이해”에서 “실행”으로 이동했다</h3>
+            <p>이제 중요한 것은 명령을 알아듣는 능력이 아니라 <strong>정밀 조작, 오류 복구, 긴 작업에서의 상태 추적, 시간당 처리량</strong>이다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>행동 데이터는 세계 이해의 재료다</h3>
+            <p>π1의 핵심 가설은 로봇 행동을 별도 정책으로 붙이는 게 아니라 <strong>멀티모달 사전학습 자체에 통합</strong>해야 한다는 것이다. 행동이 물체와 공간을 이해하는 방식을 바꾼다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>추론은 설명이 아니라 제어 성능이다</h3>
+            <p>계획·메모리·동작 추론을 거칠수록 새로운 로봇에서도 성능이 좋아졌다. 앞으로는 “생각을 많이 하는 로봇”과 “빠르게 움직이는 로봇” 사이의 <strong>지연·비용 최적화</strong>가 중요해진다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>가치는 모델·데이터·API 계층으로 옮겨갈 수 있다</h3>
+            <p>서로 다른 로봇으로 전이된다면, 특정 본체에 종속된 소프트웨어보다 <strong>여러 하드웨어를 구동하는 범용 모델과 배포 API</strong>가 플랫폼이 될 수 있다. 실제로 파트너 API와 베타 프로그램도 공개했다.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>7분 horizon을 과대해석하면 안 된다</h3>
+            <p>이 수치는 작업 단계 <strong>50% 진행도</strong> 기준의 추정값이다. 회사 자체 평가이고, 일부 데모는 추가 데이터로 적응시켰으며, 임의의 사용자 요청을 처리하기까지는 아직 큰 과제가 남았다고 본문도 인정한다.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="caveats">
+      <h2><span class="no">08</span>주의점과 검증 포인트</h2>
+      <p class="section-lede">수치를 그대로 받아들이기 전에 확인할 지점들이다.</p>
+      <ul class="checklist">
+        <li><span class="mark" aria-hidden="true">!</span><span><strong>회사 자체 평가다.</strong> 독립 기관의 재현 검증은 아직 없다.</span></li>
+        <li><span class="mark" aria-hidden="true">!</span><span><strong>50% 진행도 기준 지표다.</strong> 완주율이나 성공률과 같은 숫자가 아니다.</span></li>
+        <li><span class="mark" aria-hidden="true">!</span><span><strong>일부 데모는 적응 후 결과다.</strong> 목표 환경에서 추가 데이터를 수집한 사례가 섞여 있다.</span></li>
+        <li><span class="mark" aria-hidden="true">!</span><span><strong>임의의 사용자 요청은 아직 멀다.</strong> 본문도 이 한계를 인정한다.</span></li>
+        <li><span class="mark" aria-hidden="true">!</span><span><strong>남은 과제:</strong> 신뢰성, 안전, 비용, 지연 시간, 실패 복구.</span></li>
+      </ul>
+    </section>
+
+    <section id="theme">
+      <h2><span class="no">09</span>로봇·physical AI 테마 관점</h2>
+      <p class="section-lede">“로봇 관련주인가”보다, 실제 수혜가 어디에 생기는지를 봐야 한다. 아래는 해석이며 투자 권유가 아니다.</p>
+      <p>범용 모델이 강해질수록 다음 영역의 중요도가 커질 수 있다.</p>
+      <ul>
+        <li><strong>액추에이터·센서·카메라</strong> — 정밀 조작과 상태 인지의 물리적 기반</li>
+        <li><strong>엣지 연산</strong> — 추론 지연을 줄이는 현장 컴퓨팅</li>
+        <li><strong>안전 시스템</strong> — 실패와 충돌을 다루는 계층</li>
+        <li><strong>데이터 수집·텔레오퍼레이션</strong> — 행동 데이터를 만드는 인프라</li>
+        <li><strong>현장 통합 역량</strong> — 목표 환경에 모델을 적응시키는 능력</li>
+      </ul>
+      <p>반대로 모델 전이가 쉬워지면, 특정 로봇 본체만의 차별성은 약해질 수 있다. 본체보다 모델·데이터·API 계층이 플랫폼이 되는 그림이다.</p>
+    </section>
+
+    <section id="sources">
+      <h2><span class="no">10</span>출처</h2>
+      <p>이 페이지의 수치는 모두 아래 원문에서 가져왔다.</p>
+      <ul>
+        <li>Physical Intelligence, <a href="https://www.pi.website/blog/pi1" target="_blank" rel="noopener">π1 발표 글 (pi.website/blog/pi1)</a> — 2026년 12월 16일 공개</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>π1 요약 및 인사이트 · 원문 수치를 기준으로 정리했으며, 테마 관점 섹션은 해석이다.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#toc-nav a'));
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    if (!('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          links.forEach(function (a) { a.classList.remove('active'); });
+          var link = map[entry.target.id];
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    Object.keys(map).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  })();
+</script>
+</body>
+</html>
